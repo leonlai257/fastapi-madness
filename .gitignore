@@ -6,3 +6,12 @@ backend/app/frontend/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local environment files and development defaults
+.env
+.env.*
+!.env.example
+!/frontend/.env
+
+.venv/
+.DS_Store
