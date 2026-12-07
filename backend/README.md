@@ -66,6 +66,12 @@ To test the backend from the `backend` directory, run:
 $ uv run bash scripts/test.sh
 ```
 
+The runner creates and migrates a dedicated PostgreSQL database named `app_test`
+on the server configured in `DATABASE_URL`. The database role needs permission
+to create it on the first run. The tests seed their own superuser and clean up
+users and items in `app_test`. Run development migrations and seeding separately
+with `uv run bash scripts/prestart.sh`.
+
 The tests run with Pytest. Modify existing tests or add new ones in `./backend/tests/`.
 
 If you use GitHub Actions, the tests will run automatically.

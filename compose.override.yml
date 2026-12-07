@@ -55,10 +55,13 @@ services:
         - path: ./frontend
           action: rebuild
           ignore:
-            - ./frontend/node_modules
-            - ./frontend/dist
-            - ./frontend/blob-report
-            - ./frontend/test-results
+            - node_modules
+            - dist
+            - blob-report
+            - test-results
+            - playwright-report
+            - playwright/.auth
+            - playwright/.cache
     # TODO: remove once coverage is done locally
     volumes:
       - ./backend/htmlcov:/app/backend/htmlcov

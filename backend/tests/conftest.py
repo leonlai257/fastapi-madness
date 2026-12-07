@@ -16,6 +16,8 @@ from tests.utils.utils import get_superuser_token_headers
 
 @pytest.fixture(scope="session", autouse=True)
 def db() -> Generator[Session]:
+    if engine.url.database != "app_test":
+        pytest.exit("Backend tests require app_test. Run bash scripts/test.sh.")
     with Session(engine) as session:
         init_db(session)
         superuser = crud.get_user_by_email(
